@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getAllEvents } from "@/services/event.service";
 import { Event } from "@/types/event";
 import EventCard from "@/components/shared/event-card";
+import Navbar from "@/components/shared/navbar";
 
 export default async function HomePage() {
   let events: Event[] = [];
@@ -17,6 +18,7 @@ export default async function HomePage() {
 
   return (
     <main className="min-h-screen bg-gray-50">
+      <Navbar />
       {/* Hero Section */}
       <section className="bg-gradient-to-r from-blue-700 to-indigo-800 px-6 py-24 text-white">
         <div className="mx-auto max-w-7xl">

@@ -2,6 +2,7 @@ import { getAllEvents } from "@/services/event.service";
 import { Event } from "@/types/event";
 import EventCard from "@/components/shared/event-card";
 import EventSearch from "@/components/shared/event-search";
+import Navbar from "@/components/shared/navbar";
 
 interface EventsPageProps {
   searchParams: Promise<{
@@ -25,6 +26,7 @@ export default async function EventsPage({ searchParams }: EventsPageProps) {
 
   return (
     <main className="min-h-screen overflow-hidden bg-[#080b18] text-white">
+          <Navbar />
       {/* Hero */}
       <section className="relative border-b border-white/10 bg-gradient-to-br from-[#111b3d] via-[#11112b] to-[#080b18] px-6 py-20 md:py-28">
         <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-blue-600/20 blur-[120px]" />

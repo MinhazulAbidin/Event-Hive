@@ -7,4 +7,19 @@ const axiosInstance = axios.create({
   },
 });
 
+axiosInstance.interceptors.request.use(
+  (config) => {
+    if (typeof window !== "undefined") {
+      const token = sessionStorage.getItem("eventhive-token");
+
+      if (token) {
+        config.headers.Authorization = token;
+      }
+    }
+
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
+
 export default axiosInstance;
