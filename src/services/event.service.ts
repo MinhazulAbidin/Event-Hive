@@ -1,6 +1,6 @@
 import axiosInstance from "@/lib/axios";
 
-const getAllEvent = async (search?: string) => {
+export const getAllEvents = async (search?: string) => {
   const res = await axiosInstance.get("/events", {
     params: search ? { search } : {},
   });
@@ -8,12 +8,7 @@ const getAllEvent = async (search?: string) => {
   return res.data;
 };
 
-const getSingleEvent = async (id: number | string) => {
+export const getSingleEvent = async (id: number | string) => {
   const res = await axiosInstance.get(`/events/${id}`);
   return res.data;
-};
-
-export const eventService = {
-  getAllEvent,
-  getSingleEvent,
 };
